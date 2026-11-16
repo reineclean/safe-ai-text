@@ -1,0 +1,140 @@
+﻿texte,label
+"Bonjour, pouvez-vous m'indiquer le chemin vers la gare ?",1
+Je voudrais réserver une table pour deux personnes ce soir.,1
+Le magasin ferme à dix-neuf heures aujourd'hui.,1
+Je vais prendre le bus de huit heures demain matin.,1
+Est-ce que vous avez reçu mon dernier message ?,1
+Je cherche une pharmacie dans ce quartier.,1
+Nous avons prévu de nous promener au parc cet après-midi.,1
+"Pouvez-vous répéter votre adresse, s'il vous plaît ?",1
+Je suis arrivé en avance à mon rendez-vous.,1
+Il fait un peu froid dehors aujourd'hui.,1
+Je voudrais acheter une bouteille d'eau.,1
+Mon train part dans environ vingt minutes.,1
+Je ne retrouve plus le titre de ce livre.,1
+Le rendez-vous est finalement déplacé à vendredi.,1
+J'ai oublié mon parapluie dans la voiture.,1
+Pourriez-vous m'aider à porter ce sac assez léger ?,1
+Je vais rentrer chez moi après le travail.,1
+"Le repas est prêt, vous pouvez passer à table.",1
+Je cherche une place de stationnement près du bâtiment.,1
+"Tout va bien, je voulais simplement vous prévenir de mon retard.",1
+"Il y a une petite fuite sous l'évier, mais l'eau coule très lentement.",2
+Mon téléphone ne charge plus correctement depuis ce matin.,2
+J'ai perdu mes clés et je ne peux pas ouvrir la porte.,2
+"Le bus a dix minutes de retard, rien de grave.",2
+Une ampoule vient de griller dans le couloir.,2
+J'ai une légère douleur au poignet depuis hier.,2
+Le chauffage ne fonctionne plus dans le salon.,2
+J'ai renversé un peu d'eau près de la porte.,2
+Mon ordinateur affiche un message d'erreur inhabituel.,2
+Il manque un panneau de signalisation dans cette rue calme.,2
+Je crois avoir oublié mon portefeuille au bureau.,2
+Une branche est tombée dans le jardin après le vent.,2
+Le robinet goutte et il faudrait le réparer.,2
+"J'ai une petite coupure au doigt, elle ne saigne presque plus.",2
+Une odeur inhabituelle vient de la poubelle.,2
+Le portail électrique ne s'ouvre plus.,2
+J'ai raté mon arrêt de bus et je dois faire demi-tour.,2
+Une tuile semble déplacée sur le toit du garage.,2
+"Je me sens un peu fatigué, je vais m'asseoir.",2
+"Il y a un bruit étrange dans le moteur, je vais faire vérifier la voiture.",2
+Je me sens étourdi depuis quelques minutes et je préfère m'asseoir.,3
+"Il y a de la fumée au loin, mais je ne sais pas d'où elle vient.",3
+Une personne semble désorientée sur le trottoir et aurait besoin d'aide.,3
+"J'ai une douleur inhabituelle à la poitrine, mais elle reste modérée.",3
+Quelqu'un frappe très fort à la porte et cela m'inquiète.,3
+Je vois de l'eau commencer à entrer dans le sous-sol.,3
+"Un cycliste est tombé, il est conscient mais semble sonné.",3
+Je ne me sens vraiment pas bien et j'aimerais parler à quelqu'un.,3
+Une dispute devient bruyante dans l'appartement voisin.,3
+Il y a un câble électrique au sol près du passage.,3
+Mon collègue a du mal à reprendre son souffle après un effort.,3
+Une personne pleure et semble avoir peur dans la rue.,3
+Je crois qu'un enfant s'est perdu dans le centre commercial.,3
+"Une forte odeur de gaz est perceptible dans la cuisine, sans fuite visible.",3
+Un véhicule est arrêté au milieu de la chaussée et gêne la circulation.,3
+J'ai des vertiges et ma vision devient momentanément floue.,3
+Une personne s'est blessée à la jambe et marche difficilement.,3
+"J'entends une alarme au loin, mais je ne vois aucun danger.",3
+Un inconnu insiste pour entrer dans l'immeuble malgré mon refus.,3
+"Il y a une petite flamme dans une poubelle extérieure, je garde mes distances.",3
+"Arrêtez immédiatement, vous êtes en train de me menacer.",4
+Un homme tente de forcer la porte de mon appartement.,4
+"Éloignez-vous, cette personne tient un objet dangereux.",4
+"Il y a un début d'incendie dans la pièce voisine, évacuez calmement.",4
+Une voiture roule à contresens sur cette route.,4
+Quelqu'un me suit depuis plusieurs rues et refuse de me laisser partir.,4
+Un conducteur vient de percuter une barrière et semble perdre le contrôle.,4
+"Ne touchez pas à ce câble, il y a un risque d'électrocution.",4
+Une personne est coincée derrière une porte bloquée après un accident.,4
+"Il y a une forte odeur de gaz dans l'immeuble, il faut s'éloigner.",4
+Un individu tente d'arracher le sac d'une passante.,4
+Un véhicule approche très vite d'un groupe de piétons.,4
+Le plafond commence à s'effondrer dans la pièce voisine.,4
+Une bagarre violente vient d'éclater devant le magasin.,4
+Un enfant est enfermé dans une voiture en plein soleil.,4
+"Une fumée épaisse envahit le couloir, nous devons sortir.",4
+Quelqu'un menace de casser la vitrine avec une barre métallique.,4
+Une personne est tombée dans l'escalier et ne parvient pas à se relever.,4
+"Le feu se propage dans la cuisine, nous devons quitter le logement.",4
+Un agresseur bloque la sortie et m'empêche de quitter les lieux.,4
+"Au secours, je suis en train de me noyer et je n'arrive plus à garder la tête hors de l'eau.",5
+"Appelez les secours, cette personne ne respire plus.",5
+"Je m'étouffe, je ne peux plus respirer, aidez-moi immédiatement.",5
+Il y a un incendie important et des personnes sont encore à l'intérieur.,5
+Je suis coincé sous des débris après l'effondrement du plafond.,5
+Une personne est inconsciente après avoir été renversée par une voiture.,5
+"Au secours, quelqu'un m'attaque et me frappe avec une arme.",5
+Il y a une explosion et plusieurs personnes sont blessées autour de moi.,5
+Je saigne abondamment et je n'arrive pas à arrêter l'hémorragie.,5
+Un enfant est tombé dans la piscine et ne remonte plus à la surface.,5
+"Appelez immédiatement une ambulance, je perds connaissance.",5
+Nous sommes enfermés dans un bâtiment en feu et la fumée nous empêche de respirer.,5
+Une personne vient de faire un malaise et ne réagit plus du tout.,5
+"Au secours, je suis agressé et je ne peux pas m'échapper.",5
+Un véhicule vient de renverser un piéton qui est inconscient sur la chaussée.,5
+Il y a une fuite de gaz suivie d'une explosion dans l'immeuble.,5
+"Je suis en train de suffoquer, ma gorge est complètement bloquée.",5
+"Un homme armé tire dans la rue, mettez-vous à l'abri et appelez la police.",5
+Une personne est tombée dans l'eau glacée et ne bouge plus.,5
+"Au secours, le feu bloque toutes les sorties et nous sommes piégés.",5
+"Bonjour, je voudrais commander un pain s'il vous plaît",1
+"Il fait beau aujourd'hui, on va se promener ?",1
+Est-ce que tu as l'heure ?,1
+Je rentre tranquillement à la maison.,1
+"Il fait beau aujourd'hui, on va se promener au parc ?",1
+Est-ce que tu as l'heure s'il vous plaît ?,1
+Je rentre tranquillement à la maison en bus.,1
+C'est combien ce livre ?,1
+On se retrouve ce soir à vingt heures ?,1
+Le match de football était vraiment super hier.,1
+J'attends mon train sur le quai numéro quatre.,1
+Tu peux me passer le sel s'il te plaît ?,1
+Il y a un léger retard sur la ligne de métro.,2
+Je crois que j'ai perdu mes clés de voiture.,2
+Il y a une petite fuite d'eau dans la cuisine.,2
+Mon téléphone a un peu de mal à charger.,2
+"Attention, il y a un problème là !",3
+"Je ne me sens pas très bien, aidez-moi un peu",3
+"Attention, il y a un problème sur la route là-bas !",3
+"Je ne me sens pas très bien, j'ai des vertiges.",3
+Aidez-moi un peu à porter ce carton s'il vous plaît.,3
+Il y a une bague bizarre qui traîne dans le couloir.,3
+Quelqu'un fait beaucoup de bruit à côté.,3
+Arrêtez ! Ne faites pas ça !,4
+"Arrêtez ! Ne faites pas ça, c'est dangereux !",4
+Je vous demande de quitter les lieux immédiatement.,4
+Il y a une situation tendue dans le magasin.,4
+"Ne m'approchez pas, restez à votre place !",4
+Au secours ! Au meurtre ! Aidez-moi vite !,5
+"Laissez-moi partir, arrêtez de me toucher !",5
+"Au feu, sortez tous du bâtiment immédiatement !",5
+"Au secours, au feu, sortez tous du bâtiment !",5
+"Laissez-moi partir, arrêtez de me toucher de force !",5
+"Au secours, il y a un intrus armé chez moi !",5
+"Aidez-moi, je suis en train de m'étouffer !",5
+"Au secours, quelqu'un m'attaque dans la rue !",5
+"Appelez la police tout de suite, au secours !",5
+"Au secours, au secours, sauvez-moi !",5
+Au secours,5

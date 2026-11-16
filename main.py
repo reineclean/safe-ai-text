@@ -1,102 +1,161 @@
-import os
+"""SAFE-AI — Détection du niveau d'urgence à partir de la voix.
+
+Le programme enregistre 5 secondes, transcrit l'audio avec Whisper,
+puis estime le niveau d'urgence avec des règles prioritaires et CamemBERT.
+
+Prérequis : avoir exécuté train.py et généré le dossier modele_sauvegarde/.
+"""
+
+import re
+import unicodedata
+
+import numpy as np
 import sounddevice as sd
-from scipy.io.wavfile import write
 import torch
-from transformers import AutoModelForSequenceClassification, AutoTokenizer
 import whisper
+from scipy.io.wavfile import write
+from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-DURATION = 5
-SAMPLE_RATE = 16000
-OUTPUT_FILENAME = "enregistrement_direct.wav"
+# -------------------------
+# Configuration
+# -------------------------
+SAMPLE_RATE = 16_000
+DURATION_SECONDS = 5
+AUDIO_PATH = "enregistrement.wav"
 MODEL_DIR = "./modele_sauvegarde"
+WHISPER_MODEL = "small"  # Remplacer par "base" pour une exécution plus légère.
 
-# 🛡️ LISTE DES MOTS-CLÉS CRITIQUES (Urgence 5 garantie à 100%)
-MOTS_CLES_URGENCE = [
+# Expressions explicites qui déclenchent une alerte prioritaire.
+CRITICAL_PHRASES = [
     "au secours",
     "à l'aide",
+    "a l'aide",
     "au feu",
     "au meurtre",
+    "sauvez moi",
     "sauvez-moi",
-    "attaque",
+    "laissez moi",
     "laissez-moi",
 ]
 
 
-def enregistrer_micro(filename, duration, fs):
-  print(
-      f"\n🎙️ [ENREGISTREMENT] Parlez maintenant ! (Écoute pendant {duration}"
-      " secondes...)"
-  )
-  audio_data = sd.rec(
-      int(duration * fs), samplerate=fs, channels=1, dtype="int16"
-  )
-  sd.wait()
-  write(filename, fs, audio_data)
-  print("✅ Enregistrement terminé.")
+def normalize_text(text: str) -> str:
+    """Normalise le texte pour faciliter la détection des expressions."""
+    text = text.lower().strip()
+    text = unicodedata.normalize("NFKD", text)
+    text = "".join(char for char in text if not unicodedata.combining(char))
+    text = re.sub(r"[^a-z0-9\s'-]", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
 
 
-def lancer_pipeline_live():
-  print("=" * 60)
-  print("🚀 Lancement du module SAFE-AI (Mode Hybride : Règles + IA)")
-  print("=" * 60)
+def record_audio() -> np.ndarray:
+    """Enregistre un extrait audio depuis le microphone."""
+    print(f"\nEnregistrement pendant {DURATION_SECONDS} secondes...")
+    audio = sd.rec(
+        int(DURATION_SECONDS * SAMPLE_RATE),
+        samplerate=SAMPLE_RATE,
+        channels=1,
+        dtype="int16",
+    )
+    sd.wait()
+    audio = np.squeeze(audio)
+    write(AUDIO_PATH, SAMPLE_RATE, audio)
+    print(f"Enregistrement sauvegardé temporairement : {AUDIO_PATH}")
+    return audio
 
-  # 1. Enregistrement
-  enregistrer_micro(OUTPUT_FILENAME, DURATION, SAMPLE_RATE)
 
-  # 2. Transcription Whisper
-  print("\n[1/3] Transcription de l'audio avec Whisper...")
-  whisper_model = whisper.load_model("small")
-  resultat_whisper = whisper_model.transcribe(OUTPUT_FILENAME, language="fr")
-  texte_transcrit = resultat_whisper["text"].strip()
-  print(f' 📝 Texte transcrit : "{texte_transcrit}"')
+def transcribe_audio(audio_path: str, whisper_model) -> str:
+    """Transcrit un fichier audio en français avec Whisper."""
+    result = whisper_model.transcribe(audio_path, language="fr")
+    return result.get("text", "").strip()
 
-  # 3. ANALYSE HYBRIDE (Sécurité Mots-clés + Modèle IA)
-  print("\n[2/3] Analyse du texte (Vérification des mots-clés + Modèle)...")
 
-  texte_minuscule = texte_transcrit.lower()
-  urgence_detectee_par_regle = False
+def detect_critical_phrase(text: str):
+    """Retourne l'expression détectée, ou None si aucune n'est trouvée."""
+    normalized = normalize_text(text)
+    for phrase in CRITICAL_PHRASES:
+        if normalize_text(phrase) in normalized:
+            return phrase
+    return None
 
-  # Étape A : Vérification des mots-clés critiques absolus
-  for mot in MOTS_CLES_URGENCE:
-    if mot in texte_minuscule:
-      score_urgence = 5
-      confiance = 1.00  # Certitude absolue par règle de sécurité
-      urgence_detectee_par_regle = True
-      methode_analyse = "Règle de sécurité critique (Mot-clé détecté)"
-      break
 
-  # Étape B : Si aucun mot-clé critique n'est présent, on laisse l'IA (CamemBERT) analyser
-  if not urgence_detectee_par_regle:
-    if not os.path.exists(MODEL_DIR):
-      print(
-          "❌ Erreur : Le modèle entraîné n'existe pas. Lancez d'abord"
-          " 'python train.py'."
-      )
-      return
+def classify_text(text: str, tokenizer, model, device: torch.device):
+    """Classe un texte de 1 à 5 et retourne le niveau et le score associé."""
+    if not text.strip():
+        raise ValueError("Aucun texte n'a été transcrit.")
 
-    tokenizer = AutoTokenizer.from_pretrained(MODEL_DIR)
-    model = AutoModelForSequenceClassification.from_pretrained(MODEL_DIR)
+    critical_phrase = detect_critical_phrase(text)
+    if critical_phrase:
+        # Le score est une priorité de la règle, pas une probabilité statistique.
+        return 5, 1.0, "Règle prioritaire", critical_phrase
 
     inputs = tokenizer(
-        texte_transcrit, return_tensors="pt", padding=True, truncation=True
+        text,
+        return_tensors="pt",
+        truncation=True,
+        max_length=128,
     )
-    outputs = model(**inputs)
-    probabilities = torch.nn.functional.softmax(outputs.logits, dim=-1)
+    inputs = {key: value.to(device) for key, value in inputs.items()}
 
-    predicted_class_idx = torch.argmax(probabilities, dim=-1).item()
-    score_urgence = predicted_class_idx + 1
-    confiance = probabilities[0][predicted_class_idx].item()
-    methode_analyse = "Modèle CamemBERT (IA)"
+    with torch.no_grad():
+        logits = model(**inputs).logits
+        probabilities = torch.softmax(logits, dim=-1)[0]
 
-  print("\n" + "=" * 60)
-  print(" 📊 RÉSULTAT FINAL DE VOTRE MODULE ")
-  print("=" * 60)
-  print(f"Texte analysé : {texte_transcrit}")
-  print(f"🚨 Niveau d'urgence estimé (1 à 5) : ** {score_urgence} / 5 **")
-  print(f"Confiance : {confiance * 100:.2f}%")
-  print(f"Méthode : {methode_analyse}")
-  print("=" * 60)
+    predicted_index = int(torch.argmax(probabilities).item())
+    confidence = float(probabilities[predicted_index].item())
+    urgency_level = predicted_index + 1  # Le modèle utilise les indices 0 à 4.
+    return urgency_level, confidence, "CamemBERT", None
+
+
+def main():
+    print("=" * 52)
+    print("       SAFE-AI — Détection d'urgence vocale")
+    print("=" * 52)
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print(f"Périphérique de calcul : {device}")
+
+    print("\nChargement de Whisper...")
+    whisper_model = whisper.load_model(WHISPER_MODEL)
+
+    print("Chargement du modèle CamemBERT entraîné...")
+    try:
+        tokenizer = AutoTokenizer.from_pretrained(MODEL_DIR)
+        model = AutoModelForSequenceClassification.from_pretrained(MODEL_DIR)
+    except OSError as error:
+        raise SystemExit(
+            "Modèle SAFE-AI introuvable. Exécutez d'abord : python train.py\n"
+            f"Détail : {error}"
+        ) from error
+
+    model.to(device)
+    model.eval()
+
+    record_audio()
+    print("\nTranscription de l'audio...")
+    transcription = transcribe_audio(AUDIO_PATH, whisper_model)
+    print(f"Transcription : {transcription or '[aucune parole détectée]'}")
+
+    if not transcription:
+        print("Impossible d'estimer l'urgence : aucune parole détectée.")
+        return
+
+    level, score, method, phrase = classify_text(
+        transcription, tokenizer, model, device
+    )
+
+    print("\n" + "-" * 52)
+    print(f"Niveau d'urgence estimé : {level}/5")
+    print(f"Méthode utilisée : {method}")
+    if phrase:
+        print(f"Expression déclencheuse : {phrase}")
+        print("Priorité : alerte déclenchée par une règle explicite.")
+    else:
+        print(f"Score du modèle : {score:.2%}")
+    print("-" * 52)
+    print("Attention : SAFE-AI est un prototype académique, pas un service")
+    print("de secours. Une estimation automatique peut être erronée.")
 
 
 if __name__ == "__main__":
-  lancer_pipeline_live()
+    main()

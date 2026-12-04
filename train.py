@@ -1,5 +1,5 @@
 """
-SAFE-AI — Fine-tuning de CamemBERT pour la classification du niveau d'urgence.
+SAFE-AI — Fine-tuning de CamemBERT pour la classification du niveau d'urgence textuelle.
 
 Entrée : dataset_urgence_etendu.csv (colonnes : texte, label)
 Labels du CSV : 1 à 5
@@ -7,6 +7,7 @@ Labels Hugging Face : 0 à 4
 Sorties : modele_sauvegarde/ et evaluation_test.json
 """
 
+import inspect
 import json
 import os
 import random
@@ -19,7 +20,6 @@ from sklearn.metrics import (
     accuracy_score,
     classification_report,
     confusion_matrix,
-    f1_score,
     precision_recall_fscore_support,
 )
 from sklearn.model_selection import train_test_split
@@ -93,6 +93,27 @@ def compute_metrics(eval_pred):
     }
 
 
+def build_trainer(model, training_args, train_dataset, eval_dataset, tokenizer, data_collator):
+    """Instancie Trainer en restant compatible avec différentes versions de transformers."""
+    trainer_params = inspect.signature(Trainer.__init__).parameters
+    extra_kwargs = {}
+    if "processing_class" in trainer_params:
+        extra_kwargs["processing_class"] = tokenizer
+    elif "tokenizer" in trainer_params:
+        extra_kwargs["tokenizer"] = tokenizer
+
+    return Trainer(
+        model=model,
+        args=training_args,
+        train_dataset=train_dataset,
+        eval_dataset=eval_dataset,
+        data_collator=data_collator,
+        compute_metrics=compute_metrics,
+        callbacks=[EarlyStoppingCallback(early_stopping_patience=2)],
+        **extra_kwargs,
+    )
+
+
 def main():
     set_seed(SEED)
 
@@ -124,7 +145,6 @@ def main():
     if not df["label"].isin([1, 2, 3, 4, 5]).all():
         raise ValueError("Les labels doivent être compris entre 1 et 5.")
 
-    # Supprimer les doublons exacts.
     df = df.drop_duplicates(subset=["texte"]).reset_index(drop=True)
 
     counts = df["label"].value_counts().sort_index()
@@ -181,19 +201,13 @@ def main():
 
     train_dataset = Dataset.from_pandas(
         train_df.reset_index(drop=True), preserve_index=False
-    )
+    ).map(tokenize_function, batched=True)
     validation_dataset = Dataset.from_pandas(
         validation_df.reset_index(drop=True), preserve_index=False
-    )
+    ).map(tokenize_function, batched=True)
     test_dataset = Dataset.from_pandas(
         test_df.reset_index(drop=True), preserve_index=False
-    )
-
-    train_dataset = train_dataset.map(tokenize_function, batched=True)
-    validation_dataset = validation_dataset.map(
-        tokenize_function, batched=True
-    )
-    test_dataset = test_dataset.map(tokenize_function, batched=True)
+    ).map(tokenize_function, batched=True)
 
     data_collator = DataCollatorWithPadding(tokenizer=tokenizer)
 
@@ -226,7 +240,7 @@ def main():
         per_device_eval_batch_size=BATCH_SIZE,
         num_train_epochs=EPOCHS,
         weight_decay=0.01,
-        evaluation_strategy="epoch",
+        eval_strategy="epoch",
         save_strategy="epoch",
         load_best_model_at_end=True,
         metric_for_best_model="f1_macro",
@@ -238,15 +252,13 @@ def main():
         fp16=torch.cuda.is_available(),
     )
 
-    trainer = Trainer(
+    trainer = build_trainer(
         model=model,
-        args=training_args,
+        training_args=training_args,
         train_dataset=train_dataset,
         eval_dataset=validation_dataset,
         tokenizer=tokenizer,
         data_collator=data_collator,
-        compute_metrics=compute_metrics,
-        callbacks=[EarlyStoppingCallback(early_stopping_patience=2)],
     )
 
     # -------------------------
@@ -282,7 +294,6 @@ def main():
     print("Matrice de confusion (lignes = vraies classes, colonnes = prédictions) :")
     print(confusion_matrix(true_labels, predictions, labels=[0, 1, 2, 3, 4]))
 
-    # Sauvegarde du meilleur modèle (chargé grâce à load_best_model_at_end).
     os.makedirs(MODEL_DIR, exist_ok=True)
     trainer.save_model(MODEL_DIR)
     tokenizer.save_pretrained(MODEL_DIR)

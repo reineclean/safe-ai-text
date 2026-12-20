@@ -1,10 +1,10 @@
 """Comment brancher l'arbitre derrière le module texte de l'équipe (predict_text.py).
 
-À lancer depuis LLM_texte, avec le Python de l'environnement CamemBERT :
-  python exemple_integration.py       (avec le Python de l'environnement CamemBERT)
+À lancer depuis le dossier LLM_texte, avec le Python de l'environnement CamemBERT :
+  python -m src.exemple_integration
 """
-from arbitre import Arbitre
-from pont_camembert import CamemBERT
+from src.arbitre import Arbitre
+from src.pont_camembert import CamemBERT
 
 camembert = CamemBERT()   # charge modele_sauvegarde, une seule fois au démarrage
 arbitre = Arbitre()       # LLM local via Ollama

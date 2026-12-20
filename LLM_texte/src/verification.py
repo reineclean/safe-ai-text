@@ -22,7 +22,7 @@ Quand le vérificateur corrige CamemBERT, pas de départage (essais du 20/12/202
   - alerte levée : le niveau reste NIVEAU_ALERTE_LEVEE (proposer 2 ou 3 faisait moins bien) ;
   - alerte déclenchée : le niveau reste NIVEAU_DANGER (le LLM choisissait 5 trop souvent).
 """
-from .config import MARGE_DEPARTAGE, NIVEAU_ALERTE_LEVEE, NIVEAU_DANGER
+from src.config import MARGE_DEPARTAGE, NIVEAU_ALERTE_LEVEE, NIVEAU_DANGER
 
 
 def verifier(niveau_camembert: int, vrai_danger: bool) -> dict:

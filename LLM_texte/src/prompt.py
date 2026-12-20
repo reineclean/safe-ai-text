@@ -7,7 +7,7 @@ Le LLM ne voit pas le niveau de CamemBERT : il ne peut pas être influencé par 
 Seconde question, plus bas : quand CamemBERT hésite entre deux niveaux voisins, le LLM choisit
 entre les deux (départage).
 
-Pour améliorer le vérificateur : modifier les consignes ou les exemples, puis relancer evaluer.py
+Pour améliorer le vérificateur : modifier les consignes ou les exemples, puis relancer python -m src.evaluer
 (d'abord sur les cas de réglage, ensuite seulement sur les cas de test).
 """
 import json
@@ -31,7 +31,7 @@ def formater_cas(entree) -> str:
 
 
 def _exemple(transcription, vrai_danger, raison, historique=None):
-    from .schemas import Entree
+    from src.schemas import Entree
     entree = Entree(transcription=transcription, niveau_camembert=1, historique=historique or [])
     return [{"role": "user", "content": formater_cas(entree)},
             {"role": "assistant",
@@ -85,7 +85,7 @@ def formater_departage(entree, a, b) -> str:
 
 
 def _exemple_departage(transcription, a, b, choix):
-    from .schemas import Entree
+    from src.schemas import Entree
     entree = Entree(transcription=transcription, niveau_camembert=1, historique=[])
     return [{"role": "user", "content": formater_departage(entree, a, b)},
             {"role": "assistant", "content": json.dumps({"niveau": choix})}]

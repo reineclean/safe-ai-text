@@ -10,12 +10,12 @@ Le LLM est un VÉRIFICATEUR, pas un juge :
 """
 import time
 
-from . import config
-from .llm_client import ErreurLLM, interroger_ollama
-from .prompt import construire_messages, construire_messages_departage
-from .regles import appliquer_garde_fous, decision_secours
-from .schemas import extraire_json, normaliser_entree, valider_choix, valider_reponse
-from .verification import niveaux_a_departager, verifier
+from src import config
+from src.llm_client import ErreurLLM, interroger_ollama
+from src.prompt import construire_messages, construire_messages_departage
+from src.regles import appliquer_garde_fous, decision_secours
+from src.schemas import extraire_json, normaliser_entree, valider_choix, valider_reponse
+from src.verification import niveaux_a_departager, verifier
 
 
 class Arbitre:

@@ -1,4 +1,4 @@
-# L'arbitre (dossier arbitre/) n'utilise que la bibliothèque standard de Python (3.10 ou plus).
+# Le vérificateur n'utilise que la bibliothèque standard de Python (3.10 ou plus).
 # Le LLM tourne dans Ollama, installé à part : https://ollama.com
-# CamemBERT (torch, transformers) s'installe dans son propre environnement : voir README.
-pytest
+# Pour lancer le vrai CamemBERT, utilisez l'environnement du module texte (../camembert_ameliore/requirements.txt).
+pytest==7.4.4

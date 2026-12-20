@@ -15,7 +15,7 @@ import re
 import unicodedata
 from dataclasses import dataclass, field
 
-from .config import NIVEAUX
+from src.config import NIVEAUX
 
 
 def _sans_accents(texte):

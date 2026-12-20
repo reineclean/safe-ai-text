@@ -1,6 +1,6 @@
 """Pont vers le module texte de l'équipe (predict_text.py : règle des mots d'alerte + CamemBERT).
 
-Le paquet arbitre/ n'utilise que la bibliothèque standard. Ce fichier, lui, a besoin de torch et transformers :
+Le vérificateur (src/arbitre.py et ses modules) n'utilise que la bibliothèque standard. Ce fichier, lui, a besoin de torch et transformers :
 lancez-le avec le Python de l'environnement CamemBERT (voir README).
 
 Le module texte est cherché, dans l'ordre :
@@ -13,10 +13,10 @@ import os
 import sys
 from pathlib import Path
 
-ICI = Path(__file__).resolve().parent
+LLM_TEXTE = Path(__file__).resolve().parent.parent  # dossier LLM_texte
 _CANDIDATS = [
-    ICI.parent / "camembert_ameliore",
-    ICI.parent.parent / "safe-ai-text-feature-safe-ai-improvements" / "safe-ai-text-feature-safe-ai-improvements",
+    LLM_TEXTE.parent / "camembert_ameliore",
+    LLM_TEXTE.parent.parent / "safe-ai-text-feature-safe-ai-improvements" / "safe-ai-text-feature-safe-ai-improvements",
 ]
 DOSSIER_CAMEMBERT = Path(os.environ.get("SAFEAI_CAMEMBERT_DIR") or next(
     (d for d in _CANDIDATS if (d / "predict_text.py").is_file()), _CANDIDATS[0]))

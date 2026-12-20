@@ -1,9 +1,10 @@
 """Compare CamemBERT seul et CamemBERT + vérificateur LLM sur data/cas_test.jsonl (ou --cas).
 
-Les cas doivent d'abord contenir les vraies sorties de CamemBERT (outils/sorties_camembert.py).
+Les cas doivent d'abord contenir les vraies sorties de CamemBERT (python -m src.sorties_camembert).
 
-  python evaluer.py              # avec le LLM (Ollama doit tourner)
-  python evaluer.py --detail     # affiche chaque cas et la justification du LLM
+Depuis le dossier LLM_texte :
+  python -m src.evaluer              # avec le LLM (Ollama doit tourner)
+  python -m src.evaluer --detail     # affiche chaque cas et la justification du LLM
 """
 import argparse
 import json
@@ -11,11 +12,11 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from arbitre import Arbitre
-from arbitre import config
-from arbitre.llm_client import ollama_disponible
+from src import config
+from src.arbitre import Arbitre
+from src.llm_client import ollama_disponible
 
-DOSSIER = Path(__file__).parent
+DOSSIER = Path(__file__).resolve().parent.parent  # dossier LLM_texte
 
 
 def charger_cas(chemin):
@@ -50,7 +51,7 @@ def main():
     sans_camembert = [c["id"] for c in cas if "camembert" not in c["entree"]]
     if sans_camembert:
         sys.exit(f"Les cas {sans_camembert} n'ont pas de résultat CamemBERT. Lancez d'abord, avec le Python "
-                 "de l'environnement CamemBERT : outils/sorties_camembert.py")
+                 "de l'environnement CamemBERT : python -m src.sorties_camembert")
 
     resultats = {"CamemBERT seul": [c["entree"]["camembert"]["urgency_level"] for c in cas]}
     decisions_llm = None
@@ -101,7 +102,7 @@ def main():
             if decisions_llm:
                 print(f"     {decisions_llm[i]['source']} : {decisions_llm[i]['justification']}")
 
-    sortie = DOSSIER / "resultats"
+    sortie = DOSSIER / "results"
     sortie.mkdir(exist_ok=True)
     fichier = sortie / f"evaluation_{datetime.now():%Y%m%d_%H%M}.json"
     with open(fichier, "w", encoding="utf-8") as f:

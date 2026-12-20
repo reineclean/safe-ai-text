@@ -1,13 +1,13 @@
 """Lancer l'arbitre sur une phrase, depuis le terminal (dossier LLM_texte).
 
 Avec un résultat CamemBERT donné à la main :
-  python lancer.py --texte "Mon chien s'appelle Danger" --niveau 4 --score 0.62
-  python lancer.py --texte "Au secours, au feu !" --niveau 5 --methode "Règle prioritaire" --expression "au secours"
-  python lancer.py --texte "Il est toujours derrière moi" --niveau 2 --historique "Un homme me suit depuis la gare"
-  python lancer.py --fichier data/exemple_entree.json
+  python -m src.lancer --texte "Mon chien s'appelle Danger" --niveau 4 --score 0.62
+  python -m src.lancer --texte "Au secours, au feu !" --niveau 5 --methode "Règle prioritaire" --expression "au secours"
+  python -m src.lancer --texte "Il est toujours derrière moi" --niveau 2 --historique "Un homme me suit depuis la gare"
+  python -m src.lancer --fichier data/exemple_entree.json
 
 Sans --niveau, le vrai CamemBERT est appelé : lancez alors avec le Python de l'environnement CamemBERT.
-  python lancer.py --texte "Mon chien s'appelle Danger"       (avec le Python de l'environnement CamemBERT)
+  python -m src.lancer --texte "Mon chien s'appelle Danger"       (avec le Python de l'environnement CamemBERT)
 
 --sans-llm : garde le niveau de CamemBERT (avec le garde-fou), pour comparer.
 """
@@ -15,7 +15,7 @@ import argparse
 import json
 import sys
 
-from arbitre import Arbitre
+from src.arbitre import Arbitre
 
 
 def main():
@@ -27,7 +27,7 @@ def main():
     p.add_argument("--methode", default="CamemBERT", help="« CamemBERT » ou « Règle prioritaire »")
     p.add_argument("--expression", help="expression critique repérée par la règle")
     p.add_argument("--historique", action="append", default=[], help="phrase précédente (option répétable)")
-    p.add_argument("--modele", help="modèle Ollama (par défaut : voir arbitre/config.py)")
+    p.add_argument("--modele", help="modèle Ollama (par défaut : voir src/config.py)")
     p.add_argument("--sans-llm", action="store_true", help="garder le niveau de CamemBERT")
     a = p.parse_args()
 
@@ -40,7 +40,7 @@ def main():
                          "critical_phrase": a.expression}
         else:
             try:
-                from pont_camembert import CamemBERT
+                from src.pont_camembert import CamemBERT
                 camembert = CamemBERT().analyser(a.texte)
             except (ImportError, RuntimeError) as e:
                 sys.exit(f"CamemBERT indisponible ({e}).\nDonnez --niveau, ou lancez avec le Python "

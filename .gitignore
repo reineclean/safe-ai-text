@@ -1,5 +1,8 @@
 venv/
+.venv/
 modele_sauvegarde/
 resultats_entrainement/
 *.wav
-__pycache__/.pytest_cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/

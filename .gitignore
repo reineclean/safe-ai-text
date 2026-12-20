@@ -2,4 +2,4 @@ venv/
 modele_sauvegarde/
 resultats_entrainement/
 *.wav
-__pycache__/
+__pycache__/.pytest_cache/

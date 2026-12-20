@@ -1,12 +1,12 @@
-# SAFE-AI — dépendances Python
-# Installer PyTorch séparément selon CPU/GPU (voir README).
+# SAFE-AI — module texte : dépendances Python
+# PyTorch s'installe à part, selon la machine (voir README). Sans carte graphique :
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
 
 transformers==4.46.3
 datasets==3.1.0
 accelerate==1.1.1
+sentencepiece
+protobuf
 scikit-learn
 pandas
 numpy
-openai-whisper
-sounddevice
-scipy

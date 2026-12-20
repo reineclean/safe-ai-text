@@ -2,9 +2,14 @@
 SAFE-AI — Classification du niveau d'urgence à partir d'un texte.
 
 Entrée : une chaîne de caractères (texte déjà transcrit ou saisi).
-Sortie : niveau d'urgence (1 à 5), méthode, score/priorité et expression critique.
+Sortie : un dictionnaire avec le niveau d'urgence (1 à 5), la méthode, le score,
+         l'expression critique éventuelle et l'avis du modèle sur chacun des 5 niveaux.
 
-Prérequis : avoir exécuté train.py et généré le dossier modele_sauvegarde/.
+Prérequis : avoir exécuté train.py, qui crée le dossier modele_sauvegarde/.
+
+Utilisation :
+    python predict_text.py "Au secours, il y a quelqu'un qui force la porte !"
+    python predict_text.py                      # mode interactif
 """
 
 import argparse
@@ -27,22 +32,53 @@ CRITICAL_PHRASES = [
     "laissez-moi",
 ]
 
+# Même expression, sens banal : la règle ne se déclenche pas, et c'est CamemBERT qui décide.
+# Les motifs s'appliquent au texte normalisé (minuscules, sans accents,
+# apostrophes et traits d'union remplacés par des espaces).
+PHRASE_EXCEPTIONS = {
+    # « Au feu ! » oui ; « tourne au feu rouge », « cuit au feu de bois », « au feu d'artifice » non
+    "au feu": r"(?!\s+(rouge|vert|orange|tricolore|clignotant|suivant|de bois|de camp|de cheminee"
+              r"|d artifice|de signalisation|de circulation)\b)",
+    # « À l'aide ! » oui ; « à l'aide d'un tournevis », « à l'aide du logiciel » non
+    "a l aide": r"(?!\s+(d|de|du|des)\b)",
+    # « Laissez-moi ! », « laissez-moi partir », « laissez-moi tranquille » oui ;
+    # « laissez-moi finir ma phrase », « laissez-moi réfléchir » non
+    "laissez moi": r"(?=\s*$|\s+(partir|sortir|tranquille|en paix)\b)",
+}
+
+# « Venez à l'aide de ma mère ! » reste un appel au secours, malgré le « de ».
+HELP_REQUEST_FOR_SOMEONE = re.compile(r"\b(venez|viens|venir|allez|courez|accourez)\s+a l aide\b")
+
 
 def normalize_text(text: str) -> str:
     """Normalise le texte pour faciliter la détection des expressions critiques."""
     text = text.lower().strip()
+    # Apostrophes typographiques (’) fréquentes dans les transcriptions : sinon « à l’aide » n'est pas reconnu.
+    text = re.sub(r"[’‘ʼ`´]", "'", text)
     text = unicodedata.normalize("NFKD", text)
     text = "".join(char for char in text if not unicodedata.combining(char))
-    text = re.sub(r"[^a-z0-9\s'-]", " ", text)
+    # Apostrophes et traits d'union deviennent des espaces : « sauvez moi » = « sauvez-moi ».
+    text = re.sub(r"[^a-z0-9\s]", " ", text)
     return re.sub(r"\s+", " ", text).strip()
 
 
+def _build_pattern(phrase: str) -> re.Pattern:
+    expression = normalize_text(phrase)
+    # \b : mot entier (sinon « au feu » se déclencherait dans « au feuilleton »).
+    return re.compile(r"\b" + re.escape(expression) + r"\b" + PHRASE_EXCEPTIONS.get(expression, ""))
+
+
+CRITICAL_PATTERNS = [(phrase, _build_pattern(phrase)) for phrase in CRITICAL_PHRASES]
+
+
 def detect_critical_phrase(text: str):
-    """Retourne l'expression détectée, ou None si aucune n'est trouvée."""
+    """Retourne l'expression critique détectée, ou None si aucune n'est trouvée."""
     normalized = normalize_text(text)
-    for phrase in CRITICAL_PHRASES:
-        if normalize_text(phrase) in normalized:
+    for phrase, pattern in CRITICAL_PATTERNS:
+        if pattern.search(normalized):
             return phrase
+    if HELP_REQUEST_FOR_SOMEONE.search(normalized):
+        return "a l'aide"
     return None
 
 
@@ -69,15 +105,6 @@ def predict_urgency(text: str, tokenizer, model, device: torch.device) -> dict:
         raise ValueError("Le texte d'entrée est vide.")
 
     cleaned_text = text.strip()
-    critical_phrase = detect_critical_phrase(cleaned_text)
-    if critical_phrase:
-        return {
-            "text": cleaned_text,
-            "urgency_level": 5,
-            "score": 1.0,
-            "method": "Règle prioritaire",
-            "critical_phrase": critical_phrase,
-        }
 
     inputs = tokenizer(
         cleaned_text,
@@ -92,28 +119,42 @@ def predict_urgency(text: str, tokenizer, model, device: torch.device) -> dict:
         probabilities = torch.softmax(logits, dim=-1)[0]
 
     predicted_index = int(torch.argmax(probabilities).item())
-    confidence = float(probabilities[predicted_index].item())
-    urgency_level = predicted_index + 1  # Indices 0..4 -> niveaux 1..5
+    # Avis du modèle sur chaque niveau (indice 0 = niveau 1), donné même quand la règle décide :
+    # le LLM vérificateur s'en sert pour départager deux niveaux voisins.
+    all_probabilities = [round(float(p), 4) for p in probabilities.tolist()]
 
-    return {
+    result = {
         "text": cleaned_text,
-        "urgency_level": urgency_level,
-        "score": confidence,
+        "urgency_level": predicted_index + 1,  # indices 0..4 -> niveaux 1..5
+        "score": float(probabilities[predicted_index].item()),
         "method": "CamemBERT",
         "critical_phrase": None,
+        "probabilities": all_probabilities,
     }
+
+    critical_phrase = detect_critical_phrase(cleaned_text)
+    if critical_phrase:
+        result.update({
+            "urgency_level": 5,
+            "score": 1.0,
+            "method": "Règle prioritaire",
+            "critical_phrase": critical_phrase,
+        })
+    return result
 
 
 def _print_result(result: dict) -> None:
     print("\n" + "-" * 52)
-    print(f"Texte analysé          : {result['text']}")
+    print(f"Texte analysé           : {result['text']}")
     print(f"Niveau d'urgence estimé : {result['urgency_level']}/5")
-    print(f"Méthode utilisée       : {result['method']}")
+    print(f"Méthode utilisée        : {result['method']}")
     if result["critical_phrase"]:
-        print(f"Expression déclencheuse: {result['critical_phrase']}")
-        print("Priorité               : alerte déclenchée par une règle explicite.")
+        print(f"Expression déclencheuse : {result['critical_phrase']}")
+        print("Priorité                : alerte déclenchée par une règle explicite.")
     else:
-        print(f"Score du modèle        : {result['score']:.2%}")
+        print(f"Score du modèle         : {result['score']:.2%}")
+    avis = "  ".join(f"{niveau}: {p:.0%}" for niveau, p in enumerate(result["probabilities"], start=1))
+    print(f"Avis du modèle          : {avis}")
     print("-" * 52)
 
 
@@ -141,8 +182,7 @@ def main():
     print(f"Périphérique de calcul : {device}")
 
     if args.texte:
-        result = predict_urgency(args.texte, tokenizer, model, device)
-        _print_result(result)
+        _print_result(predict_urgency(args.texte, tokenizer, model, device))
         return
 
     print("\nMode interactif (tapez 'exit' ou 'quit' pour arrêter).")
@@ -153,11 +193,7 @@ def main():
         if not user_text:
             print("Veuillez saisir un texte non vide.")
             continue
-        try:
-            result = predict_urgency(user_text, tokenizer, model, device)
-            _print_result(result)
-        except ValueError as err:
-            print(f"Erreur : {err}")
+        _print_result(predict_urgency(user_text, tokenizer, model, device))
 
 
 if __name__ == "__main__":

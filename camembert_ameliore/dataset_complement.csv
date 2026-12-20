@@ -1,0 +1,342 @@
+texte,label
+"Je passe à la boulangerie avant de rentrer.",1
+"Tu peux me rappeler le code de la porte d'entrée ?",1
+"On mange chez mes parents dimanche midi.",1
+"Le colis devrait arriver entre midi et quatorze heures.",1
+"J'ai terminé mes courses, je suis sur le chemin du retour.",1
+"Merci pour votre aide, tout est réglé maintenant.",1
+"Le cours de yoga commence dans dix minutes.",1
+"Je vais arroser les plantes du balcon.",1
+"Il reste encore du café dans la cuisine si tu veux.",1
+"Est-ce que la piscine municipale est ouverte le lundi ?",1
+"Je t'envoie les photos des vacances ce soir.",1
+"Le médecin m'a donné rendez-vous pour un simple contrôle annuel.",1
+"Je suis bien arrivé à l'hôtel, la chambre est très agréable.",1
+"On pourrait aller au musée samedi après-midi.",1
+"Les enfants jouent tranquillement dans le jardin.",1
+"J'ai rangé les dossiers dans l'armoire du bureau.",1
+"Quelle est la date limite pour rendre le formulaire ?",1
+"Je vais faire une petite sieste avant le dîner.",1
+"Le fromager du marché a de très bons produits.",1
+"Il pleut un peu, mais ce n'est pas gênant.",1
+"Allô, c'est moi, je voulais juste prendre de tes nouvelles.",1
+"On a fini de repeindre la chambre ce week-end.",1
+"Je préfère le thé au café le matin.",1
+"Tu as pensé à acheter du lait ?",1
+"Le chien attend sa promenade devant la porte.",1
+"Je cherche un bon livre à lire pendant le voyage.",1
+"Le technicien passera demain pour installer la box internet.",1
+"Nous avons bien reçu votre dossier d'inscription.",1
+"Ma cousine arrive à la gare à dix-huit heures.",1
+"Le marché a lieu tous les mercredis sur la place.",1
+"euh je voulais savoir si vous livrez aussi le samedi",1
+"Il fait doux ce soir, on dîne sur la terrasse.",1
+"oui oui tout se passe bien ici, à plus tard",1
+"Je dois imprimer mon billet avant de partir.",1
+"La cafetière ne chauffe plus l'eau.",2
+"Mon vélo a un pneu crevé, je vais rentrer à pied.",2
+"J'ai un petit rhume et le nez qui coule.",2
+"La connexion internet coupe souvent depuis hier soir.",2
+"J'ai une ampoule au pied à force de marcher.",2
+"Le lave-vaisselle fuit un peu sur le carrelage.",2
+"J'ai raté mon train, le prochain est dans une heure.",2
+"Ma voiture ne démarre pas ce matin, la batterie doit être vide.",2
+"Je me suis légèrement tordu la cheville, mais je peux marcher.",2
+"Il y a un nid de guêpes sous le toit du cabanon.",2
+"La porte du garage grince et ferme mal.",2
+"J'ai un peu mal au dos après avoir porté des cartons.",2
+"Le voisin a garé sa voiture devant mon portail.",2
+"Une vitre de la fenêtre est fêlée, il faudrait la changer.",2
+"J'ai une légère brûlure au doigt en sortant le plat du four.",2
+"Mon fils s'est écorché le genou en tombant de vélo, rien de grave.",2
+"Il y a des fourmis partout dans la cuisine.",2
+"La lumière du palier ne s'allume plus.",2
+"J'ai mal à la gorge depuis deux jours.",2
+"Mon colis est arrivé abîmé.",2
+"Le métro est bloqué à la station, on attend depuis un quart d'heure.",2
+"J'ai oublié mon badge et je ne peux pas entrer au bureau.",2
+"L'évier est bouché et l'eau s'écoule mal.",2
+"Je me suis coupé en épluchant les légumes, un pansement suffira.",2
+"Il y a une coupure d'eau prévue cet après-midi dans l'immeuble.",2
+"Le chien du voisin aboie depuis une heure.",2
+"La serrure de la boîte aux lettres est cassée.",2
+"Mon fils a perdu son doudou au parc.",2
+"Le radiateur de la chambre reste froid.",2
+"Le bus ne passe pas à cause des travaux.",2
+"J'ai des démangeaisons après une piqûre de moustique.",2
+"euh j'ai un petit souci avec ma facture, elle est trop élevée",2
+"Je n'ai plus de batterie sur mon téléphone, je ne pourrai pas t'appeler.",2
+"J'ai une forte fièvre depuis hier et je me sens très faible.",3
+"Mon père âgé est un peu confus depuis ce matin.",3
+"J'entends des bruits de verre cassé chez le voisin.",3
+"Une odeur de brûlé vient de l'appartement du dessous.",3
+"Ma grand-mère est tombée, elle s'est relevée seule mais elle a mal à la hanche.",3
+"J'ai des palpitations depuis une demi-heure.",3
+"Un chien agressif rôde près de l'école.",3
+"Il y a une grosse flaque d'huile sur la route, les voitures glissent.",3
+"Je me suis brûlé la main avec de l'eau bouillante, la peau est rouge et gonflée.",3
+"Un homme titube au bord de la route, il a l'air ivre.",3
+"L'eau monte dans la rue après les fortes pluies.",3
+"Mon fils a vomi plusieurs fois depuis ce soir.",3
+"Quelqu'un rôde autour des voitures du parking depuis un moment.",3
+"J'ai très mal au ventre depuis plusieurs heures.",3
+"Le détecteur de fumée sonne, mais je ne vois pas de fumée.",3
+"Un enfant pleure seul près de l'arrêt de bus.",3
+"Une fenêtre a été forcée pendant notre absence, il n'y a personne.",3
+"Je me suis fait mordre par un chien, la plaie saigne un peu.",3
+"Ma voisine âgée n'a pas ouvert ses volets depuis deux jours.",3
+"Il y a des fils électriques qui pendent après la tempête.",3
+"Un groupe de jeunes m'insulte en bas de l'immeuble.",3
+"Je me sens angoissé et je n'arrive pas à me calmer.",3
+"J'ai une douleur à la tête très inhabituelle depuis ce matin.",3
+"Un inconnu me pose des questions bizarres sur mes enfants.",3
+"La rivière déborde près du camping.",3
+"Je suis seul et je panique un peu, j'ai le cœur qui bat très vite.",3
+"Le plafond de la salle de bain a une grosse fissure qui s'élargit.",3
+"J'ai pris un coup sur la tête et j'ai un peu la nausée.",3
+"L'ascenseur est bloqué entre deux étages avec moi dedans.",3
+"Mon ami a beaucoup bu et il n'arrive plus à marcher droit.",3
+"Je reçois des appels anonymes répétés la nuit.",3
+"euh y a une voiture qui tourne autour de la maison depuis tout à l'heure",3
+"Un homme me menace avec une bouteille cassée dans le hall.",4
+"Une casserole a pris feu dans la cuisine et les flammes montent.",4
+"Ma voiture glisse vers le fossé, je n'arrive plus à freiner.",4
+"Un camion transporte des produits chimiques qui fuient sur la route.",4
+"Des enfants jouent sur la voie ferrée et un train arrive.",4
+"Mon conjoint m'a frappée et il refuse que je sorte.",4
+"Un homme ivre conduit en zigzag sur l'autoroute.",4
+"La glace du lac craque sous les pieds des patineurs.",4
+"Un individu armé d'un bâton frappe des voitures dans la rue.",4
+"Un pan de mur s'effondre sur le chantier, des ouvriers sont tout près.",4
+"L'eau monte très vite dans la maison, on doit monter à l'étage.",4
+"Un chien très agressif vient de mordre un enfant au visage.",4
+"Un homme cagoulé essaie d'ouvrir les voitures et nous a vus.",4
+"Je suis bloqué dans ma voiture après un accident, ça sent l'essence.",4
+"Le feu de la cheminée a gagné les rideaux du salon.",4
+"Une bonbonne de gaz chauffe à côté du barbecue en flammes.",4
+"Les freins du bus ne répondent plus dans la descente.",4
+"Il y a des étincelles et de la fumée qui sortent du tableau électrique.",4
+"Une femme se fait tirer par les cheveux dans la rue.",4
+"Un enfant est monté sur le rebord de la fenêtre au troisième étage.",4
+"Je suis encerclé par un groupe qui veut me prendre mon téléphone.",4
+"Le bateau prend l'eau et nous sommes loin de la côte.",4
+"Un arbre est tombé sur une voiture avec quelqu'un à l'intérieur.",4
+"Sortez vite, le toit de la grange est en train de brûler !",4
+"Il fait une réaction allergique, son visage gonfle.",4
+"Ma fille a fait une chute de cheval et se plaint fortement du dos.",4
+"Un homme suit une adolescente de près et essaie de l'attraper par le bras.",4
+"Une conduite de gaz a été arrachée par une pelleteuse dans la rue.",4
+"Quelqu'un a mis le feu à la poubelle de l'immeuble et la fumée monte dans l'escalier.",4
+"Un client devient violent et lance des chaises dans le restaurant.",4
+"euh y a un mec qui frappe sa copine dans la rue là maintenant",4
+"Des rochers tombent sur la route juste devant les voitures.",4
+"Mon père a une douleur écrasante dans la poitrine et il transpire énormément.",5
+"Ma femme convulse depuis plusieurs minutes et ne reprend pas conscience.",5
+"Le bébé ne respire plus, il est tout mou.",5
+"Un homme poignarde des passants dans la gare.",5
+"Quelqu'un tire des coups de feu dans le centre commercial.",5
+"Ma maison est en feu et mon fils est coincé à l'étage.",5
+"Il saigne énormément de la cuisse après l'accident de moto, ça ne s'arrête pas.",5
+"Une voiture est tombée dans le canal avec des gens à l'intérieur.",5
+"J'ai été poignardé au ventre, je perds beaucoup de sang.",5
+"Mon enfant s'étouffe avec un bonbon et ne peut plus tousser.",5
+"Il y a eu un grave accident, une personne a été éjectée et elle est inconsciente.",5
+"Un homme menace de faire exploser une bombe dans le métro.",5
+"Le feu a pris dans le bus et les portes ne s'ouvrent pas.",5
+"Mon collègue a reçu une décharge électrique et il est inconscient.",5
+"Le grimpeur a fait une chute de dix mètres, il est inconscient.",5
+"Je suis pris dans une avalanche, je suis enseveli jusqu'à la poitrine.",5
+"Une personne s'est effondrée dans la rue, elle n'a plus de pouls.",5
+"Mon voisin m'attaque avec une hache, je suis blessé au bras.",5
+"Des personnes sont prises au piège sous le pont effondré.",5
+"Un enfant a été emporté par le courant de la rivière.",5
+"Ma femme accouche, le bébé arrive et elle saigne énormément.",5
+"Il fait une crise d'asthme très grave et son inhalateur ne marche pas.",5
+"La foule écrase des gens contre les barrières, ils ne peuvent plus respirer.",5
+"Un homme vient de s'effondrer en faisant son jogging et ne respire plus.",5
+"Ma fille a été mordue par un serpent, sa jambe gonfle et elle a du mal à respirer.",5
+"Il y a une fuite de gaz toxique à l'usine, des ouvriers sont tombés au sol.",5
+"Un camion a percuté un abribus, il y a des blessés graves partout.",5
+"Nous sommes coincés dans la cave et l'eau monte jusqu'au cou.",5
+"Je suis enfermé dans le coffre d'une voiture, l'homme a une arme.",5
+"euh vite vite il est tombé de l'échafaudage il saigne de la tête et il a les yeux fermés",5
+"Un incendie de forêt arrive sur le village et la route est coupée.",5
+"Mon fils a fait une chute dans l'escalier, il a perdu connaissance et il vomit.",5
+"Je vais chercher les enfants à l'école à seize heures trente.",1
+"La réunion de demain commence à neuf heures précises.",1
+"J'ai trouvé une place de parking juste devant l'immeuble.",1
+"Le facteur est passé ce matin avec ton courrier.",1
+"On fait une partie de pétanque après le dîner ?",1
+"Je viens de finir mon footing, il faisait bon.",1
+"Ma sœur a eu son permis de conduire hier.",1
+"Pouvez-vous me rappeler les horaires d'ouverture de la mairie ?",1
+"Il faut que je rende ce livre à la bibliothèque avant jeudi.",1
+"Le gâteau sera prêt dans vingt minutes.",1
+"Je vais repasser mes chemises pour la semaine.",1
+"Le jardinier vient tailler la haie samedi.",1
+"Je suis assis au café en face de la gare, je t'attends.",1
+"On a réservé un gîte à la campagne pour les vacances.",1
+"J'ai acheté des fleurs pour l'anniversaire de maman.",1
+"Tout le monde est bien rentré, bonne soirée.",1
+"Je voudrais prendre rendez-vous chez le coiffeur.",1
+"Les voisins organisent une fête dans la cour en juin.",1
+"Mon frère m'a prêté sa perceuse pour le week-end.",1
+"Il y a une nouvelle boulangerie au coin de la rue.",1
+"Je range la vaisselle et j'arrive.",1
+"Le bébé dort enfin, on peut parler doucement.",1
+"Est-ce que tu sais où j'ai posé mes lunettes ?",1
+"Je fais une lessive de blanc cet après-midi.",1
+"On a gagné le match de handball dimanche.",1
+"Le train est à l'heure, j'arrive comme prévu.",1
+"Je prends un jour de congé vendredi.",1
+"Vous pouvez laisser le colis chez la gardienne.",1
+"La température est agréable, on ouvre les fenêtres.",1
+"J'ai enfin fini mon puzzle de mille pièces.",1
+"Ma fille commence la danse à la rentrée.",1
+"Je vais au marché acheter des légumes frais.",1
+"oui c'est noté, je te rappelle demain matin",1
+"euh non rien de spécial, je voulais juste te dire bonjour",1
+"Les travaux de la cuisine sont enfin terminés.",1
+"Il y a du monde au supermarché aujourd'hui.",1
+"Je regarde la météo pour demain avant de partir.",1
+"Merci, la livraison s'est très bien passée.",1
+"Le grille-pain a un peu fumé, je l'ai débranché et tout va bien.",2
+"J'ai perdu mes gants quelque part dans le bus.",2
+"Il y a une tache d'humidité au plafond de la salle de bain.",2
+"J'ai une petite bosse sur le front après m'être cogné à l'étagère.",2
+"Le frigo ne fait plus assez de froid.",2
+"J'ai un orgelet à l'œil, ça gratte un peu.",2
+"Le vol est annulé, on doit attendre le suivant.",2
+"Mon chat a vomi sur le tapis, rien de grave.",2
+"La porte d'entrée ferme mal, il faut forcer un peu.",2
+"J'ai une crampe au mollet depuis ce matin.",2
+"Le distributeur a avalé ma carte bancaire.",2
+"Il y a un embouteillage sur le périphérique, je vais être en retard.",2
+"L'écran de mon téléphone est fissuré.",2
+"Une prise électrique ne fonctionne plus dans la chambre.",2
+"J'ai des ampoules aux mains après le jardinage.",2
+"Je suis un peu enrhumé, je vais rester au chaud.",2
+"Le lavabo se vide très lentement.",2
+"Je me suis fait une légère entorse au poignet en jouant au tennis.",2
+"Il manque un article dans ma commande.",2
+"Le ventilateur de l'ordinateur fait beaucoup de bruit.",2
+"Mon voisin met la musique un peu fort le soir.",2
+"La chasse d'eau coule en continu.",2
+"J'ai une dent qui me fait un peu mal quand je mange froid.",2
+"On a crevé sur l'autoroute, on attend la dépanneuse sur l'aire de repos.",2
+"J'ai égaré mon carnet de notes au travail.",2
+"Mon genou craque quand je monte les escaliers.",2
+"La sonnette de la maison ne marche plus.",2
+"Un pot de fleurs est tombé du balcon, personne n'était en dessous.",2
+"J'ai un bleu sur la jambe après m'être cogné contre la table.",2
+"Le train est supprimé à cause d'une grève.",2
+"La gouttière déborde quand il pleut fort.",2
+"Ma fille a des poux, il faut acheter un traitement.",2
+"J'ai les yeux qui piquent après une journée devant l'écran.",2
+"Une vis est tombée de la poignée de porte.",2
+"euh mon colis est bloqué au dépôt depuis trois jours",2
+"La boîte de vitesses fait un drôle de bruit quand je passe la seconde.",2
+"Je me suis pincé le doigt dans le tiroir, ça fait un peu mal.",2
+"Il y a une coupure de courant dans tout le quartier depuis dix minutes.",2
+"J'ai une forte douleur dans le dos depuis ce matin et je marche difficilement.",3
+"Un homme regarde dans les fenêtres des maisons de la rue.",3
+"J'ai trente-neuf et demi de fièvre et des frissons.",3
+"Il y a un objet suspect abandonné sous un banc de la gare.",3
+"J'ai des douleurs dans la poitrine quand je respire fort.",3
+"Un groupe se bat devant le bar, mais ça a l'air de se calmer.",3
+"Ma voisine crie souvent la nuit, je m'inquiète pour elle.",3
+"Mon bébé a une éruption de boutons et il pleure beaucoup.",3
+"Le sol de la terrasse s'est affaissé d'un coup.",3
+"Je suis perdu en forêt, mais il fait encore jour et mon téléphone marche.",3
+"De la fumée blanche sort du capot de ma voiture, je me suis arrêté sur le bas-côté.",3
+"Une personne âgée erre dans la rue en pyjama.",3
+"J'ai avalé une arête de poisson, ça me gêne pour avaler.",3
+"Mon collègue est très pâle et dit qu'il a des nausées.",3
+"Le chien a mangé du chocolat, il a l'air agité.",3
+"Quelqu'un a laissé un message menaçant sur ma voiture.",3
+"Je suis tombé dans la douche, j'ai très mal au coude.",3
+"Il y a une voiture garée avec le moteur qui tourne et un enfant seul dedans.",3
+"Mon mari a des douleurs au ventre très fortes depuis le repas.",3
+"L'eau du torrent monte vite près de notre tente.",3
+"J'entends des cris dans la rue, mais je ne vois pas ce qui se passe.",3
+"Un arbre penche dangereusement au-dessus de la route après le vent.",3
+"J'ai reçu un coup de ballon dans l'œil et je vois un peu trouble.",3
+"Il y a une odeur bizarre de produit chimique dans la cave.",3
+"Ma tante a fait une chute et elle a une grosse bosse à la tête.",3
+"Un homme insiste lourdement pour me raccompagner alors que je refuse.",3
+"Je ressens des fourmillements dans les deux mains depuis ce matin.",3
+"On est bloqués sur le télésiège depuis vingt minutes.",3
+"euh y a un monsieur qui dort par terre devant le magasin, il a l'air pas bien",3
+"Ma sœur est très essoufflée après avoir monté un seul étage.",3
+"Il y a une seringue usagée dans le bac à sable du parc.",3
+"Le chauffe-eau fait des bruits de claquement et fuit.",3
+"J'ai une plaie au pied qui est rouge, chaude et qui gonfle.",3
+"Le lac a gelé et des enfants s'approchent du bord.",3
+"Ma voisine âgée a glissé dans sa baignoire et ne peut plus bouger la jambe.",4
+"La friteuse a pris feu et les flammes touchent les placards.",4
+"Quelqu'un frappe un homme à terre devant la gare.",4
+"Mon fils s'est coupé profondément avec une scie, ça saigne beaucoup.",4
+"Un homme menace la caissière avec un couteau.",4
+"Il y a un départ de feu dans la forêt juste derrière les maisons.",4
+"Mon fils a avalé du produit pour lave-vaisselle, il tousse et il a mal.",4
+"Le conducteur du bus a l'air de s'endormir au volant, le bus fait des écarts.",4
+"Une bagarre éclate et un homme sort une barre de fer.",4
+"Ma fille s'est gravement brûlé le bras avec de l'huile bouillante.",4
+"Un homme crie qu'il va tuer sa femme dans l'appartement d'à côté.",4
+"La neige a fait céder le toit du gymnase, des gens étaient dedans.",4
+"Un enfant s'est fait renverser par une trottinette, il saigne beaucoup de la tête.",4
+"Le canot pneumatique dérive vers le large avec deux enfants dessus.",4
+"Mon voisin fait une crise d'épilepsie, il tremble par terre.",4
+"Les cambrioleurs sont encore dans le jardin et ils ont vu que j'étais là.",4
+"Un homme a sorti un couteau dans le métro et crie sur les passagers.",4
+"Le feu d'un scooter se propage aux voitures garées à côté.",4
+"Mon mari s'est électrocuté en réparant une lampe, il est conscient mais brûlé à la main.",4
+"Une femme se fait agresser sur le quai et personne n'intervient.",4
+"Un enfant est tombé dans un trou sur le chantier, on l'entend pleurer.",4
+"Le chauffeur a perdu le contrôle et la voiture fonce vers la terrasse du café.",4
+"J'ai été mordu par une vipère à la main et ça gonfle.",4
+"Ma grand-mère est tombée, elle saigne de la tête et elle est un peu confuse.",4
+"Des flammes sortent du capot de la voiture garée devant l'école.",4
+"Ma colocataire a énormément bu, elle vomit sans arrêt et s'endort à moitié.",4
+"Le randonneur s'est cassé la jambe en montagne et la nuit tombe.",4
+"Un homme me pousse contre le mur et arrache mon sac.",4
+"Un chauffage d'appoint a mis le feu au canapé.",4
+"Mon enfant a une très forte fièvre et il fait des convulsions.",4
+"Deux hommes sortent des couteaux et se menacent devant le lycée.",4
+"euh mon père il est tombé de l'échelle il a très mal au dos il bouge pas trop",4
+"Le skieur est sorti de la piste et il est coincé au fond d'un ravin.",4
+"Le chien du voisin attaque mon chien et va s'en prendre aux enfants.",4
+"Une personne menace de sauter du pont, elle a déjà enjambé la rambarde.",5
+"Un homme armé a pris des otages dans la banque.",5
+"La voiture est en feu et le conducteur est coincé à l'intérieur.",5
+"Le bébé a avalé une pile et il devient tout bleu.",5
+"Un homme frappe sa femme à coups de couteau dans l'appartement voisin.",5
+"Un enfant est coincé sous une voiture après l'accident.",5
+"L'ouvrier a été écrasé par une charge tombée de la grue.",5
+"Il est en arrêt cardiaque, je fais le massage en attendant les secours.",5
+"Un forcené tire depuis sa fenêtre sur les passants.",5
+"Ma femme a été renversée par un camion, elle saigne de partout et ne parle plus.",5
+"La barque s'est retournée et mon ami ne sait pas nager, il coule.",5
+"Une femme a été poussée sur les rails et le métro arrive.",5
+"Il y a un homme avec une ceinture d'explosifs dans le hall de la gare.",5
+"Un homme s'est effondré au travail, il est gris et ne respire plus normalement.",5
+"La voiture s'est encastrée sous un camion, les passagers sont inconscients.",5
+"Ma fille fait un choc allergique, sa gorge se ferme et elle ne peut plus respirer.",5
+"Il a reçu une balle dans la poitrine et il perd connaissance.",5
+"Le plongeur est remonté trop vite, il est inconscient sur le bateau.",5
+"Il y a du monoxyde de carbone, toute la famille est évanouie.",5
+"Je suis séquestrée par mon ex, il a un couteau et il menace de me tuer.",5
+"euh aidez nous y a un accident de car sur l'autoroute plein de blessés graves",5
+"Un homme est tombé dans le fleuve glacé et il est emporté par le courant.",5
+"La maison s'est effondrée après l'explosion, des gens crient sous les décombres.",5
+"Mon bébé de trois mois ne se réveille pas et il est tout froid.",5
+"Il saigne énormément du cou, la blessure est profonde.",5
+"Le type a sorti une arme et il tire dans la foule du concert.",5
+"Mon père a fait une très grave chute à vélo, il ne bouge plus et saigne de l'oreille.",5
+"Le patient a arrêté de respirer dans la salle d'attente.",5
+"La voiture a plongé dans le ravin et elle commence à prendre feu.",5
+"Un incendie s'est déclaré dans la maison de retraite et la fumée remplit les couloirs.",5
+"Je suis coincé sous les décombres et j'ai du mal à respirer.",5
+"Mon enfant a bu de l'eau de javel et il convulse.",5
+"Le cycliste a été happé par un poids lourd, il ne respire plus.",5
+"La digue a cédé, l'eau emporte les maisons avec les gens dedans.",5

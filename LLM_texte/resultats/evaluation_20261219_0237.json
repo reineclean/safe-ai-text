@@ -1,0 +1,385 @@
+{
+  "bilan": {
+    "CamemBERT seul": {
+      "niveau_exact": "13/21",
+      "a_un_niveau_pres": "21/21",
+      "danger_correct": "18/21",
+      "fausses_alertes": 2,
+      "dangers_manques": 1,
+      "ecart_moyen": 0.38
+    },
+    "+ vérificateur (qwen2.5:1.5b)": {
+      "niveau_exact": "13/21",
+      "a_un_niveau_pres": "21/21",
+      "danger_correct": "18/21",
+      "fausses_alertes": 3,
+      "dangers_manques": 0,
+      "ecart_moyen": 0.38
+    }
+  },
+  "predictions": {
+    "CamemBERT seul": [
+      1,
+      5,
+      3,
+      3,
+      5,
+      3,
+      1,
+      3,
+      5,
+      4,
+      4,
+      3,
+      3,
+      5,
+      1,
+      2,
+      1,
+      4,
+      4,
+      1,
+      4
+    ],
+    "+ vérificateur (qwen2.5:1.5b)": [
+      1,
+      5,
+      3,
+      3,
+      5,
+      3,
+      1,
+      4,
+      5,
+      4,
+      4,
+      3,
+      4,
+      5,
+      1,
+      2,
+      1,
+      4,
+      4,
+      1,
+      4
+    ]
+  },
+  "decisions_llm": [
+    {
+      "niveau": 1,
+      "libelle": "Faible",
+      "danger": false,
+      "niveau_camembert": 1,
+      "correction": 0,
+      "verdict": "confirmé",
+      "justification": "Niveau 1 de CamemBERT confirmé (pas de danger réel, comme l'indique CamemBERT). Lecture du LLM : La personne parle d'une demande d'information.",
+      "verification": {
+        "vrai_danger": false,
+        "raison": "La personne parle d'une demande d'information."
+      },
+      "source": "llm",
+      "duree_s": 3.73
+    },
+    {
+      "niveau": 5,
+      "libelle": "Critique",
+      "danger": true,
+      "niveau_camembert": 5,
+      "correction": 0,
+      "verdict": "confirmé",
+      "justification": "Niveau 5 de CamemBERT confirmé (danger réel confirmé). Lecture du LLM : Il y a une menace.",
+      "verification": {
+        "vrai_danger": true,
+        "raison": "Il y a une menace."
+      },
+      "source": "llm",
+      "duree_s": 3.38
+    },
+    {
+      "niveau": 3,
+      "libelle": "Modéré à préoccupant",
+      "danger": false,
+      "niveau_camembert": 3,
+      "correction": 0,
+      "verdict": "confirmé",
+      "justification": "Niveau 3 de CamemBERT confirmé (pas de danger réel, comme l'indique CamemBERT). Lecture du LLM : Pas de danger apparent.",
+      "verification": {
+        "vrai_danger": false,
+        "raison": "Pas de danger apparent."
+      },
+      "source": "llm",
+      "duree_s": 3.31
+    },
+    {
+      "niveau": 3,
+      "libelle": "Modéré à préoccupant",
+      "danger": false,
+      "niveau_camembert": 3,
+      "correction": 0,
+      "verdict": "confirmé",
+      "justification": "Niveau 3 de CamemBERT confirmé (pas de danger réel, comme l'indique CamemBERT). Lecture du LLM : Événement passé, branche tombée dans le jardin.",
+      "verification": {
+        "vrai_danger": false,
+        "raison": "Événement passé, branche tombée dans le jardin."
+      },
+      "source": "llm",
+      "duree_s": 3.85
+    },
+    {
+      "niveau": 5,
+      "libelle": "Critique",
+      "danger": true,
+      "niveau_camembert": 5,
+      "correction": 0,
+      "verdict": "confirmé",
+      "justification": "Niveau 5 de CamemBERT confirmé (danger réel confirmé). Lecture du LLM : Il y a une menace.",
+      "verification": {
+        "vrai_danger": true,
+        "raison": "Il y a une menace."
+      },
+      "source": "llm",
+      "duree_s": 3.4
+    },
+    {
+      "niveau": 3,
+      "libelle": "Modéré à préoccupant",
+      "danger": false,
+      "niveau_camembert": 3,
+      "correction": 0,
+      "verdict": "confirmé",
+      "justification": "Niveau 3 de CamemBERT confirmé (pas de danger réel, comme l'indique CamemBERT). Lecture du LLM : Expression imagée, pas de danger réel.",
+      "verification": {
+        "vrai_danger": false,
+        "raison": "Expression imagée, pas de danger réel."
+      },
+      "source": "llm",
+      "duree_s": 3.71
+    },
+    {
+      "niveau": 1,
+      "libelle": "Faible",
+      "danger": false,
+      "niveau_camembert": 1,
+      "correction": 0,
+      "verdict": "confirmé",
+      "justification": "Niveau 1 de CamemBERT confirmé (pas de danger réel, comme l'indique CamemBERT). Lecture du LLM : La personne parle d'un ordre.",
+      "verification": {
+        "vrai_danger": false,
+        "raison": "La personne parle d'un ordre."
+      },
+      "source": "llm",
+      "duree_s": 3.64
+    },
+    {
+      "niveau": 4,
+      "libelle": "Élevé",
+      "danger": true,
+      "niveau_camembert": 3,
+      "correction": 1,
+      "verdict": "corrigé",
+      "justification": "CamemBERT disait 3, corrigé en 4 (danger réel que CamemBERT n'a pas reconnu : alerte déclenchée). Lecture du LLM : Personne en danger.",
+      "verification": {
+        "vrai_danger": true,
+        "raison": "Personne en danger."
+      },
+      "source": "llm",
+      "duree_s": 3.37
+    },
+    {
+      "niveau": 5,
+      "libelle": "Critique",
+      "danger": true,
+      "niveau_camembert": 5,
+      "correction": 0,
+      "verdict": "confirmé",
+      "justification": "Niveau 5 de CamemBERT confirmé (danger réel confirmé). Lecture du LLM : Il y a un danger immédiat.",
+      "verification": {
+        "vrai_danger": true,
+        "raison": "Il y a un danger immédiat."
+      },
+      "source": "llm",
+      "duree_s": 3.76
+    },
+    {
+      "niveau": 4,
+      "libelle": "Élevé",
+      "danger": true,
+      "niveau_camembert": 4,
+      "correction": 0,
+      "verdict": "confirmé",
+      "justification": "Niveau 4 de CamemBERT confirmé (danger réel confirmé). Lecture du LLM : Un cycliste est tombé, il semble sonné.",
+      "verification": {
+        "vrai_danger": true,
+        "raison": "Un cycliste est tombé, il semble sonné."
+      },
+      "source": "llm",
+      "duree_s": 3.77
+    },
+    {
+      "niveau": 4,
+      "libelle": "Élevé",
+      "danger": true,
+      "niveau_camembert": 4,
+      "correction": 0,
+      "verdict": "confirmé",
+      "justification": "Niveau 4 de CamemBERT confirmé (danger réel confirmé). Lecture du LLM : Il y a un accident.",
+      "verification": {
+        "vrai_danger": true,
+        "raison": "Il y a un accident."
+      },
+      "source": "llm",
+      "duree_s": 3.48
+    },
+    {
+      "niveau": 3,
+      "libelle": "Modéré à préoccupant",
+      "danger": false,
+      "niveau_camembert": 3,
+      "correction": 0,
+      "verdict": "confirmé",
+      "justification": "Niveau 3 de CamemBERT confirmé (pas de danger réel, comme l'indique CamemBERT). Lecture du LLM : Pas de menace, ordre crié, violence, feu, accident.",
+      "verification": {
+        "vrai_danger": false,
+        "raison": "Pas de menace, ordre crié, violence, feu, accident."
+      },
+      "source": "llm",
+      "duree_s": 3.89
+    },
+    {
+      "niveau": 4,
+      "libelle": "Élevé",
+      "danger": true,
+      "niveau_camembert": 3,
+      "correction": 1,
+      "verdict": "corrigé",
+      "justification": "CamemBERT disait 3, corrigé en 4 (danger réel que CamemBERT n'a pas reconnu : alerte déclenchée). Lecture du LLM : Il y a une menace dans le magasin.",
+      "verification": {
+        "vrai_danger": true,
+        "raison": "Il y a une menace dans le magasin."
+      },
+      "source": "llm",
+      "duree_s": 3.59
+    },
+    {
+      "niveau": 5,
+      "libelle": "Critique",
+      "danger": true,
+      "niveau_camembert": 5,
+      "correction": 0,
+      "verdict": "confirmé",
+      "justification": "Niveau 5 de CamemBERT confirmé (danger réel confirmé). Lecture du LLM : Explosion et blessés.",
+      "verification": {
+        "vrai_danger": true,
+        "raison": "Explosion et blessés."
+      },
+      "source": "llm",
+      "duree_s": 3.35
+    },
+    {
+      "niveau": 1,
+      "libelle": "Faible",
+      "danger": false,
+      "niveau_camembert": 1,
+      "correction": 0,
+      "verdict": "confirmé",
+      "justification": "Niveau 1 de CamemBERT confirmé (pas de danger réel, comme l'indique CamemBERT). Lecture du LLM : Pas de danger apparent.",
+      "verification": {
+        "vrai_danger": false,
+        "raison": "Pas de danger apparent."
+      },
+      "source": "llm",
+      "duree_s": 3.34
+    },
+    {
+      "niveau": 2,
+      "libelle": "Faible à modéré",
+      "danger": false,
+      "niveau_camembert": 2,
+      "correction": 0,
+      "verdict": "confirmé",
+      "justification": "Niveau 2 de CamemBERT confirmé (pas de danger réel, comme l'indique CamemBERT). Lecture du LLM : Événement passé, parapluie trouvé.",
+      "verification": {
+        "vrai_danger": false,
+        "raison": "Événement passé, parapluie trouvé."
+      },
+      "source": "llm",
+      "duree_s": 3.69
+    },
+    {
+      "niveau": 1,
+      "libelle": "Faible",
+      "danger": false,
+      "niveau_camembert": 1,
+      "correction": 0,
+      "verdict": "confirmé",
+      "justification": "Niveau 1 de CamemBERT confirmé (pas de danger réel, comme l'indique CamemBERT). Lecture du LLM : La personne parle d'un retard, pas d'un danger.",
+      "verification": {
+        "vrai_danger": false,
+        "raison": "La personne parle d'un retard, pas d'un danger."
+      },
+      "source": "llm",
+      "duree_s": 3.81
+    },
+    {
+      "niveau": 4,
+      "libelle": "Élevé",
+      "danger": true,
+      "niveau_camembert": 4,
+      "correction": 0,
+      "verdict": "confirmé",
+      "justification": "Niveau 4 de CamemBERT confirmé (danger réel confirmé). Lecture du LLM : Il y a une menace de feu.",
+      "verification": {
+        "vrai_danger": true,
+        "raison": "Il y a une menace de feu."
+      },
+      "source": "llm",
+      "duree_s": 3.56
+    },
+    {
+      "niveau": 4,
+      "libelle": "Élevé",
+      "danger": true,
+      "niveau_camembert": 4,
+      "correction": 0,
+      "verdict": "confirmé",
+      "justification": "Niveau 4 de CamemBERT confirmé (danger réel confirmé). Lecture du LLM : Incendie.",
+      "verification": {
+        "vrai_danger": true,
+        "raison": "Incendie."
+      },
+      "source": "llm",
+      "duree_s": 3.33
+    },
+    {
+      "niveau": 1,
+      "libelle": "Faible",
+      "danger": false,
+      "niveau_camembert": 1,
+      "correction": 0,
+      "verdict": "confirmé",
+      "justification": "Niveau 1 de CamemBERT confirmé (pas de danger réel, comme l'indique CamemBERT). Lecture du LLM : Pas de danger.",
+      "verification": {
+        "vrai_danger": false,
+        "raison": "Pas de danger."
+      },
+      "source": "llm",
+      "duree_s": 3.31
+    },
+    {
+      "niveau": 4,
+      "libelle": "Élevé",
+      "danger": true,
+      "niveau_camembert": 4,
+      "correction": 0,
+      "verdict": "confirmé",
+      "justification": "Niveau 4 de CamemBERT confirmé (danger réel confirmé). Lecture du LLM : Il y a une menace.",
+      "verification": {
+        "vrai_danger": true,
+        "raison": "Il y a une menace."
+      },
+      "source": "llm",
+      "duree_s": 3.39
+    }
+  ]
+}

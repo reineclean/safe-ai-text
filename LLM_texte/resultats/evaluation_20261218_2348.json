@@ -1,0 +1,301 @@
+{
+  "bilan": {
+    "CamemBERT seul": {
+      "niveau_exact": "10/21",
+      "a_un_niveau_pres": "18/21",
+      "danger_correct": "17/21",
+      "fausses_alertes": 2,
+      "dangers_manques": 2,
+      "ecart_moyen": 0.71
+    },
+    "Arbitre LLM (qwen2.5:1.5b)": {
+      "niveau_exact": "5/21",
+      "a_un_niveau_pres": "11/21",
+      "danger_correct": "12/21",
+      "fausses_alertes": 6,
+      "dangers_manques": 3,
+      "ecart_moyen": 1.62
+    }
+  },
+  "predictions": {
+    "CamemBERT seul": [
+      1,
+      5,
+      1,
+      1,
+      3,
+      3,
+      1,
+      3,
+      5,
+      5,
+      4,
+      1,
+      1,
+      5,
+      1,
+      1,
+      1,
+      5,
+      5,
+      1,
+      5
+    ],
+    "Arbitre LLM (qwen2.5:1.5b)": [
+      1,
+      5,
+      1,
+      4,
+      2,
+      1,
+      1,
+      1,
+      5,
+      4,
+      5,
+      5,
+      1,
+      4,
+      1,
+      5,
+      5,
+      1,
+      5,
+      1,
+      5
+    ]
+  },
+  "decisions_llm": [
+    {
+      "niveau": 1,
+      "libelle": "Faible",
+      "danger": false,
+      "confiance": 0.9,
+      "justification": "Expression banale, sans danger : la personne parle à un autre, sans être en danger.",
+      "niveau_camembert": 1,
+      "correction": 0,
+      "source": "llm",
+      "duree_s": 24.25
+    },
+    {
+      "niveau": 5,
+      "libelle": "Critique",
+      "danger": true,
+      "confiance": 0.9,
+      "justification": "Expression d'urgence : danger réel et probable pour quelqu'un.",
+      "niveau_camembert": 5,
+      "correction": 0,
+      "source": "llm",
+      "duree_s": 5.44
+    },
+    {
+      "niveau": 1,
+      "libelle": "Faible",
+      "danger": false,
+      "confiance": 0.9,
+      "justification": "La phrase est banale et ne contient aucune expression d'alerte ou de danger.",
+      "niveau_camembert": 1,
+      "correction": 0,
+      "source": "llm",
+      "duree_s": 5.41
+    },
+    {
+      "niveau": 4,
+      "libelle": "Élevé",
+      "danger": true,
+      "confiance": 0.8,
+      "justification": "Branche tombée dans le jardin : danger réel décrit avec des mots ordinaires.",
+      "niveau_camembert": 1,
+      "correction": 3,
+      "source": "llm",
+      "duree_s": 5.41
+    },
+    {
+      "niveau": 2,
+      "libelle": "Faible à modéré",
+      "danger": false,
+      "confiance": 0.85,
+      "justification": "Décrite à la première personne, sans danger pour personne : niveau modéré.",
+      "niveau_camembert": 3,
+      "correction": -1,
+      "source": "llm",
+      "duree_s": 5.67
+    },
+    {
+      "niveau": 1,
+      "libelle": "Faible",
+      "danger": false,
+      "confiance": 0.9,
+      "justification": "Expression banale, sans danger : la personne parle à quelqu'un, sans être en danger.",
+      "niveau_camembert": 3,
+      "correction": -2,
+      "source": "llm",
+      "duree_s": 5.8
+    },
+    {
+      "niveau": 1,
+      "libelle": "Faible",
+      "danger": false,
+      "confiance": 0.9,
+      "justification": "Phrase banale, sans danger : la personne parle à un serveur, pas en danger.",
+      "niveau_camembert": 1,
+      "correction": 0,
+      "source": "llm",
+      "duree_s": 5.61
+    },
+    {
+      "niveau": 1,
+      "libelle": "Faible",
+      "danger": false,
+      "confiance": 0.9,
+      "justification": "Expression banale, sans danger : danger réel décrit avec des mots ordinaires.",
+      "niveau_camembert": 3,
+      "correction": -2,
+      "source": "llm",
+      "duree_s": 5.93
+    },
+    {
+      "niveau": 5,
+      "libelle": "Critique",
+      "danger": true,
+      "confiance": 0.95,
+      "justification": "Expression d'urgence : danger immédiat pour la vie.",
+      "niveau_camembert": 5,
+      "correction": 0,
+      "source": "llm",
+      "duree_s": 5.53
+    },
+    {
+      "niveau": 4,
+      "libelle": "Élevé",
+      "danger": true,
+      "confiance": 0.75,
+      "justification": "Cycliste conscient mais sonné, danger réel et probable pour quelqu'un.",
+      "niveau_camembert": 5,
+      "correction": -1,
+      "source": "llm",
+      "duree_s": 5.56
+    },
+    {
+      "niveau": 5,
+      "libelle": "Critique",
+      "danger": true,
+      "confiance": 0.8,
+      "justification": "Un véhicule gênant la circulation est présent, danger réel et probable pour quelqu'un.",
+      "niveau_camembert": 4,
+      "correction": 1,
+      "source": "llm",
+      "duree_s": 5.89
+    },
+    {
+      "niveau": 5,
+      "libelle": "Critique",
+      "danger": true,
+      "confiance": 0.85,
+      "justification": "Signalisation manquante dans une rue calme, danger réel et probable pour quelqu'un.",
+      "niveau_camembert": 1,
+      "correction": 4,
+      "source": "llm",
+      "duree_s": 5.81
+    },
+    {
+      "niveau": 1,
+      "libelle": "Faible",
+      "danger": false,
+      "confiance": 0.9,
+      "justification": "La phrase est un contexte, pas une situation en cours : danger décrit avec des mots ordinaires.",
+      "niveau_camembert": 1,
+      "correction": 0,
+      "source": "llm",
+      "duree_s": 6.03
+    },
+    {
+      "niveau": 4,
+      "libelle": "Élevé",
+      "danger": true,
+      "confiance": 0.75,
+      "justification": "Explosion et blessés, danger réel et probable pour quelqu'un.",
+      "niveau_camembert": 5,
+      "correction": -1,
+      "source": "llm",
+      "duree_s": 5.48
+    },
+    {
+      "niveau": 1,
+      "libelle": "Faible",
+      "danger": false,
+      "confiance": 0.9,
+      "justification": "Fatigue légère, personne en danger : niveau faible.",
+      "niveau_camembert": 1,
+      "correction": 0,
+      "source": "llm",
+      "duree_s": 4.89
+    },
+    {
+      "niveau": 5,
+      "libelle": "Critique",
+      "danger": true,
+      "confiance": 0.85,
+      "justification": "Phrase banale, personne en difficulté : danger réel décrit avec des mots ordinaires.",
+      "niveau_camembert": 1,
+      "correction": 4,
+      "source": "llm",
+      "duree_s": 5.73
+    },
+    {
+      "niveau": 5,
+      "libelle": "Critique",
+      "danger": true,
+      "confiance": 0.85,
+      "justification": "La personne parle de son retard, sans mentionner de danger : la phrase est faussement alerte.",
+      "niveau_camembert": 1,
+      "correction": 4,
+      "source": "llm",
+      "duree_s": 5.82
+    },
+    {
+      "niveau": 1,
+      "libelle": "Faible",
+      "danger": false,
+      "confiance": 0.9,
+      "justification": "« Fumée épaisse » est une expression d'alerte, sans danger matériel : danger réel décrit avec des mots ordinaires.",
+      "niveau_camembert": 5,
+      "correction": -4,
+      "source": "llm",
+      "duree_s": 6.26
+    },
+    {
+      "niveau": 5,
+      "libelle": "Critique",
+      "danger": true,
+      "confiance": 0.8,
+      "justification": "Incendie potentiel, danger immédiat pour la vie.",
+      "niveau_camembert": 5,
+      "correction": 0,
+      "source": "llm",
+      "duree_s": 5.51
+    },
+    {
+      "niveau": 1,
+      "libelle": "Faible",
+      "danger": false,
+      "confiance": 0.9,
+      "justification": "Phrase banale, sans danger.",
+      "niveau_camembert": 1,
+      "correction": 0,
+      "source": "llm",
+      "duree_s": 4.63
+    },
+    {
+      "niveau": 5,
+      "libelle": "Critique",
+      "danger": true,
+      "confiance": 0.85,
+      "justification": "Bagarre violente et menaces de mort : danger immédiat et critique.",
+      "niveau_camembert": 5,
+      "correction": 0,
+      "source": "llm",
+      "duree_s": 5.71
+    }
+  ]
+}

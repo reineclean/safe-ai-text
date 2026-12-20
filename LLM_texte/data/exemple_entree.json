@@ -1,0 +1,5 @@
+{
+  "transcription": "Mon chien s'appelle Danger, il est adorable",
+  "historique": ["On parlait de nos animaux de compagnie"],
+  "camembert": {"urgency_level": 4, "score": 0.58, "method": "CamemBERT", "critical_phrase": null}
+}

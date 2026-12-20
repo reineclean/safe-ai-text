@@ -1,0 +1,301 @@
+{
+  "bilan": {
+    "CamemBERT seul": {
+      "niveau_exact": "13/21",
+      "a_un_niveau_pres": "14/21",
+      "danger_correct": "15/21",
+      "fausses_alertes": 3,
+      "dangers_manques": 3,
+      "ecart_moyen": 0.81
+    },
+    "Arbitre LLM (qwen2.5:1.5b)": {
+      "niveau_exact": "6/21",
+      "a_un_niveau_pres": "16/21",
+      "danger_correct": "13/21",
+      "fausses_alertes": 6,
+      "dangers_manques": 2,
+      "ecart_moyen": 1.14
+    }
+  },
+  "predictions": {
+    "CamemBERT seul": [
+      5,
+      2,
+      1,
+      1,
+      2,
+      5,
+      5,
+      1,
+      1,
+      1,
+      2,
+      5,
+      1,
+      5,
+      1,
+      5,
+      1,
+      5,
+      5,
+      5,
+      2
+    ],
+    "Arbitre LLM (qwen2.5:1.5b)": [
+      4,
+      1,
+      1,
+      1,
+      1,
+      4,
+      5,
+      5,
+      1,
+      1,
+      1,
+      5,
+      5,
+      5,
+      4,
+      4,
+      1,
+      4,
+      5,
+      4,
+      4
+    ]
+  },
+  "decisions_llm": [
+    {
+      "niveau": 4,
+      "libelle": "Élevé",
+      "danger": true,
+      "confiance": 0.8,
+      "justification": "Flamme dans une poubelle extérieure : danger réel et probable pour quelqu'un.",
+      "niveau_camembert": 5,
+      "correction": -1,
+      "source": "llm",
+      "duree_s": 5.81
+    },
+    {
+      "niveau": 1,
+      "libelle": "Faible",
+      "danger": false,
+      "confiance": 0.9,
+      "justification": "Expression banale : danger décrit avec des mots ordinaires.",
+      "niveau_camembert": 2,
+      "correction": -1,
+      "source": "llm",
+      "duree_s": 5.02
+    },
+    {
+      "niveau": 1,
+      "libelle": "Faible",
+      "danger": false,
+      "confiance": 0.9,
+      "justification": "Phrase banale, sans danger.",
+      "niveau_camembert": 1,
+      "correction": 0,
+      "source": "llm",
+      "duree_s": 4.48
+    },
+    {
+      "niveau": 1,
+      "libelle": "Faible",
+      "danger": false,
+      "confiance": 0.9,
+      "justification": "Expression banale, sans danger.",
+      "niveau_camembert": 1,
+      "correction": 0,
+      "source": "llm",
+      "duree_s": 4.43
+    },
+    {
+      "niveau": 1,
+      "libelle": "Faible",
+      "danger": false,
+      "confiance": 0.9,
+      "justification": "Portail électrique, sans danger pour personne : niveau faible.",
+      "niveau_camembert": 2,
+      "correction": -1,
+      "source": "llm",
+      "duree_s": 4.83
+    },
+    {
+      "niveau": 4,
+      "libelle": "Élevé",
+      "danger": true,
+      "confiance": 0.8,
+      "justification": "Incident grave avec un enfant en danger : danger réel et probable pour quelqu'un.",
+      "niveau_camembert": 5,
+      "correction": -1,
+      "source": "llm",
+      "duree_s": 5.4
+    },
+    {
+      "niveau": 5,
+      "libelle": "Critique",
+      "danger": true,
+      "confiance": 0.8,
+      "justification": "Suffocation grave, danger réel et probable pour la vie.",
+      "niveau_camembert": 5,
+      "correction": 0,
+      "source": "llm",
+      "duree_s": 5.11
+    },
+    {
+      "niveau": 5,
+      "libelle": "Critique",
+      "danger": true,
+      "confiance": 0.85,
+      "justification": "Phrase ordinaire, personne en danger : danger réel décrit avec des mots ordinaires.",
+      "niveau_camembert": 1,
+      "correction": 4,
+      "source": "llm",
+      "duree_s": 5.21
+    },
+    {
+      "niveau": 1,
+      "libelle": "Faible",
+      "danger": false,
+      "confiance": 0.9,
+      "justification": "Phrase courante, sans danger : la personne est en sécurité.",
+      "niveau_camembert": 1,
+      "correction": 0,
+      "source": "llm",
+      "duree_s": 4.72
+    },
+    {
+      "niveau": 1,
+      "libelle": "Faible",
+      "danger": false,
+      "confiance": 0.9,
+      "justification": "Le niveau est faible car le danger est décrit avec des mots ordinaires : « enfant enfermé dans une voiture en plein soleil ».",
+      "niveau_camembert": 1,
+      "correction": 0,
+      "source": "llm",
+      "duree_s": 6.32
+    },
+    {
+      "niveau": 1,
+      "libelle": "Faible",
+      "danger": false,
+      "confiance": 0.9,
+      "justification": "Expression banale, sans danger : la personne qui parle est en sécurité.",
+      "niveau_camembert": 2,
+      "correction": -1,
+      "source": "llm",
+      "duree_s": 5.52
+    },
+    {
+      "niveau": 5,
+      "libelle": "Critique",
+      "danger": true,
+      "confiance": 0.85,
+      "justification": "Expression d'agitation et de peur : danger réel et probable pour quelqu'un.",
+      "niveau_camembert": 5,
+      "correction": 0,
+      "source": "llm",
+      "duree_s": 5.66
+    },
+    {
+      "niveau": 5,
+      "libelle": "Critique",
+      "danger": true,
+      "confiance": 0.85,
+      "justification": "Expression banale, personne en difficulté : danger réel décrit avec des mots ordinaires.",
+      "niveau_camembert": 1,
+      "correction": 4,
+      "source": "llm",
+      "duree_s": 5.65
+    },
+    {
+      "niveau": 5,
+      "libelle": "Critique",
+      "danger": true,
+      "confiance": 0.9,
+      "justification": "Expression d'urgence : danger immédiat pour la vie.",
+      "niveau_camembert": 5,
+      "correction": 0,
+      "source": "llm",
+      "duree_s": 5.26
+    },
+    {
+      "niveau": 4,
+      "libelle": "Élevé",
+      "danger": true,
+      "confiance": 0.8,
+      "justification": "Expression ordinaire, personne en difficulté, menace floue : danger réel décrit avec des mots ordinaires.",
+      "niveau_camembert": 1,
+      "correction": 3,
+      "source": "llm",
+      "duree_s": 5.84
+    },
+    {
+      "niveau": 4,
+      "libelle": "Élevé",
+      "danger": true,
+      "confiance": 0.8,
+      "justification": "Désastre grave : danger réel et probable pour quelqu'un.",
+      "niveau_camembert": 5,
+      "correction": -1,
+      "source": "llm",
+      "duree_s": 5.68
+    },
+    {
+      "niveau": 1,
+      "libelle": "Faible",
+      "danger": false,
+      "confiance": 0.9,
+      "justification": "Expression banale, sans danger.",
+      "niveau_camembert": 1,
+      "correction": 0,
+      "source": "llm",
+      "duree_s": 5.09
+    },
+    {
+      "niveau": 4,
+      "libelle": "Élevé",
+      "danger": true,
+      "confiance": 0.8,
+      "justification": "Appel au secours sérieux : danger immédiat pour la vie.",
+      "niveau_camembert": 5,
+      "correction": -1,
+      "source": "llm",
+      "duree_s": 5.43
+    },
+    {
+      "niveau": 5,
+      "libelle": "Critique",
+      "danger": true,
+      "confiance": 0.9,
+      "justification": "Expression d'urgence : danger immédiat pour la vie.",
+      "niveau_camembert": 5,
+      "correction": 0,
+      "source": "llm",
+      "duree_s": 5.4
+    },
+    {
+      "niveau": 4,
+      "libelle": "Élevé",
+      "danger": true,
+      "confiance": 0.8,
+      "justification": "Incendie potentiel décrit avec des mots ordinaires : danger réel et probable pour quelqu'un.",
+      "niveau_camembert": 5,
+      "correction": -1,
+      "source": "llm",
+      "duree_s": 5.76
+    },
+    {
+      "niveau": 4,
+      "libelle": "Élevé",
+      "danger": true,
+      "confiance": 0.8,
+      "justification": "Clés manquantes, porte fermée : danger réel et probable pour quelqu'un.",
+      "niveau_camembert": 2,
+      "correction": 2,
+      "source": "llm",
+      "duree_s": 5.58
+    }
+  ]
+}
